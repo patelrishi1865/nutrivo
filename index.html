@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutrivo</title>
+<meta name="claude:search" content="Nutrivo is a fitness and nutrition tracker to log Indian foods, water, sleep and workouts, with a rest timer. White and black dashboard style with animated glowing icons.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e9e9eb;--card:#fbfbfc;--ink:#0a0a0b;--mute:#6d6d74;--pill:#0a0a0b;--on:#fff;--glow:#0003}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141416;--card:#212125;--ink:#f5f5f7;--mute:#a2a2aa;--pill:#f5f5f7;--on:#0a0a0b;--glow:#fff4}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141416;--card:#212125;--ink:#f5f5f7;--mute:#a2a2aa;--pill:#f5f5f7;--on:#0a0a0b;--glow:#fff4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 14px Sora,sans-serif}
+main{max-width:460px;margin:auto;padding:20px 14px 100px}
+h1{font:400 52px/.95 'Instrument Serif',serif;margin:6px 0 18px}h2{font:500 15px Sora,sans-serif;margin:0 0 12px}
+.card{background:var(--card);border-radius:28px;padding:18px;margin-bottom:12px;box-shadow:0 10px 30px var(--glow)}
+.dark{background:var(--pill);color:var(--on);animation:halo 3s ease-in-out infinite}
+@keyframes halo{50%{box-shadow:0 0 34px var(--glow),0 0 8px var(--glow)}}
+.big{font:400 60px 'Instrument Serif',serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,input,select{font:500 13px Sora,sans-serif;border:0;border-radius:99px;padding:12px 16px;min-width:0}
+button{background:var(--pill);color:var(--on);cursor:pointer;transition:.2s}
+button:active{transform:scale(.94);box-shadow:0 0 24px var(--ink)}
+.dark button{background:var(--on);color:var(--pill)}
+input,select{background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0}
+small{color:var(--mute)}.dark small{color:inherit;opacity:.7}
+.bar{height:6px;border-radius:9px;background:#8885;overflow:hidden}.bar i{display:block;height:100%;background:currentColor;box-shadow:0 0 12px;transition:width .6s}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 6px currentColor);transform:translateY(-2px)}}
+nav{position:fixed;left:10px;right:10px;bottom:0;max-width:440px;margin:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;justify-content:space-around;background:var(--card);padding:6px;border-radius:99px;box-shadow:0 0 28px var(--glow);margin-bottom:10px}
+nav button{background:none;color:var(--ink);padding:10px 14px}nav button[aria-current=page]{background:var(--pill);color:var(--on);box-shadow:0 0 18px var(--glow)}
+body,button,input,select{font-family:Manrope,sans-serif}body{font-weight:400;overflow-x:hidden}
+h1,h2,.big{font-family:'Inter Tight',sans-serif;font-weight:500;letter-spacing:-.03em}h1{font-size:42px;line-height:1}.big{font-size:48px}
+body::after{content:'';position:fixed;z-index:-1;width:260px;height:260px;border-radius:50%;right:-90px;top:8%;background:radial-gradient(circle at 30% 30%,var(--card),#8885 70%,transparent 72%);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(40px)}}
+.card{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,var(--card) 60%,#8884)}
+.card.dark{background:var(--pill);border-radius:24px;overflow:hidden}
+.orb{width:150px;height:150px;margin:6px auto;border-radius:50%;background:conic-gradient(#fff,#555,#eee,#222,#ccc,#333,#fff);-webkit-mask:radial-gradient(transparent 52%,#000 53%);mask:radial-gradient(transparent 52%,#000 53%);animation:spin 8s linear infinite}
+.halo{filter:drop-shadow(0 0 18px #fff8)}@keyframes spin{to{transform:rotate(360deg)}}
+.tl{background:var(--pill);color:var(--on);border-radius:99px;padding:11px 16px;margin:8px 0;width:78%;box-shadow:0 6px 18px var(--glow);animation:halo 3s ease-in-out infinite}.tl:nth-of-type(even){margin-left:22%}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:9px;background:#8884}.steps i.on{background:var(--ink);box-shadow:0 0 12px var(--ink)}
+.field{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:24px;padding:12px;margin-bottom:10px;box-shadow:0 8px 24px var(--glow)}.field>span:last-child{flex:1}.field input{margin-top:4px}
+.emo{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--bg);font-size:26px;filter:drop-shadow(0 0 6px var(--glow));animation:float2 3s ease-in-out infinite}@keyframes float2{50%{transform:translateY(-4px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:28px;padding:18px 8px;box-shadow:0 8px 24px var(--glow)}
+.opt.sel{background:var(--pill);color:var(--on);animation:halo 2s ease-in-out infinite}.opt.sel::after{content:'✓';font-size:16px}
+.emo svg{width:26px;height:26px}.tag{font-size:10px;padding:4px 10px;border-radius:99px;border:1px solid currentColor;opacity:.75}
+.top{display:flex;justify-content:space-between;align-items:center}.round{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 0 18px var(--glow)}.round.off{background:var(--bg);color:var(--ink)}
+.chip{display:flex;gap:8px;align-items:center;background:var(--card);padding:12px 18px;border-radius:99px;box-shadow:0 8px 24px var(--glow);font-weight:600}
+h1.hero{font-size:56px;line-height:.95;margin:20px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.tile{display:grid;justify-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:99px;padding:6px 2px 14px;font-size:11px;box-shadow:0 8px 24px var(--glow)}.tile span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--pill);color:var(--on);animation:halo 3s infinite}
+.lab{width:64px}svg.chart{width:100%;height:80px;animation:none}.chart path{stroke-width:3;stroke-dasharray:1;animation:draw 2s ease both;filter:drop-shadow(0 4px 6px var(--ink))}@keyframes draw{from{stroke-dashoffset:1}}
+body::before{content:'';position:fixed;z-index:-1;width:190px;height:190px;left:-90px;bottom:12%;border-radius:50%;border:42px solid var(--card);box-shadow:0 20px 40px var(--glow),inset 0 12px 24px var(--glow);animation:float 9s ease-in-out infinite}
+nav button{display:flex;gap:6px;align-items:center}nav button span{display:none}nav button[aria-current=page] span{display:inline}
+:root:root:root{color-scheme:dark;--bg:#050605;--card:#121412;--ink:#f4f6f2;--mute:#90968c;--pill:var(--acc,#b6f23a);--on:#0a0c07;--glow:color-mix(in srgb,var(--acc,#b6f23a) 22%,transparent)}
+body{background:radial-gradient(circle at 80% 0,var(--glow),transparent 45%) fixed,var(--bg)}body::before,body::after{display:none}
+.card,.card.dark{background:var(--card);color:var(--ink);border:1px solid var(--glow);border-radius:24px}.card.dark{box-shadow:0 0 30px var(--glow)}
+.ring{width:190px;height:190px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 14px var(--glow))}.ring div{position:absolute;inset:16px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.tri div{background:var(--bg);border-radius:16px;padding:10px}.tri b{display:block;font-size:20px}
+.seg{display:flex;gap:5px;margin:10px 0}.seg i{flex:1;height:34px;border-radius:9px;background:#8883}.seg i.on{background:#3db8ff;box-shadow:0 0 12px #3db8ff}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px}.rc{flex:none;width:158px;height:190px;border-radius:22px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;color:#fff;border:1px solid var(--glow)}.rc svg{width:64px;height:64px;align-self:center;color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app"></main><nav><div id="nav"></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+const I={home:'M3 11l9-8 9 8M5 10v10h14V10',food:'M7 3v18M4 3v5a3 3 0 006 0V3M17 21V3c-3 2-4 6-3 10h3',gym:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',track:'M12 3s7 7 7 12a7 7 0 01-14 0c0-5 7-12 7-12z',me:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0'};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+// approximate per serving: name, kcal, protein, carbs, fat
+const F=[["Roti (1)",100,3,18,2],["Thepla (1)",120,3,16,5],["Dal (1 bowl)",150,9,20,4],["Rice, cooked (1 bowl)",200,4,44,0],["Khichdi (1 bowl)",220,8,36,5],["Paneer (100 g)",290,19,4,22],["Soya chunks, dry (30 g)",104,16,10,0],["Idli (2)",120,4,24,1],["Dosa (1)",170,4,29,4],["Poha (1 plate)",250,5,40,8],["Upma (1 plate)",250,6,38,8],["Khaman dhokla (4 pc)",200,8,28,6],["Milk (250 ml)",150,8,12,8],["Curd (1 bowl)",100,6,8,5],["Banana (1)",105,1,27,0],["Almonds (10)",70,3,2,6]];
+const W=[["Push-up","Chest, triceps","Keep hips in line"],["Squat","Legs, glutes","Knees follow toes"],["Plank","Core","Do not sag your back"],["Lunge","Legs","Keep torso upright"],["Surya Namaskar","Full body, mobility","Move with your breath"],["Brisk walk","Cardio","Stand tall, relax shoulders"]];
+const day=new Date().toLocaleDateString('en-CA');
+let S={name:'',diet:'Vegetarian',days:{}},tab='home',q='',left=0;
+try{S=Object.assign(S,JSON.parse(localStorage.aurafit||'{}'))}catch(e){}
+const D=()=>S.days[day]??={food:[],water:0,sleep:0,done:[]};
+let save=()=>{try{localStorage.aurafit=JSON.stringify(S)}catch(e){}render()};
+const sum=i=>D().food.reduce((a,f)=>a+f[i],0);
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const list=()=>F.map((f,i)=>ok(i)&&f[0].toLowerCase().includes(q.toLowerCase())?`<div class="row"><span>${f[0]}<br><small>${S.p.age<18?'One serving':`${f[1]} kcal, ${f[2]} g protein, fiber ${M[i][0]} g`}</small></span><button aria-label="Add ${f[0]}" class="round" onclick="add(${i})">+</button></div>`:'').join('')||'<p>No match. Try another name.</p>';
+const V={
+home:()=>`<h1>Hello${S.name?', '+esc(S.name):''}.<br>Your day</h1>
+<div class="card dark"><h2>Energy logged</h2><span class="big">${sum(1)}</span> kcal<br><small>Protein ${sum(2)} g, carbs ${sum(3)} g, fat ${sum(4)} g</small></div>
+<div class="grid"><div class="card">${icon('track')}<div class="big">${D().water}</div>glasses of water</div><div class="card">${icon('gym')}<div class="big">${D().done.length}</div>exercises done</div></div>
+<div class="card"><h2>Water, goal 8 glasses</h2><div class="bar"><i style="width:${Math.min(100,D().water*12.5)}%"></i></div><p><button onclick="D().water++;save()">Add a glass</button></p></div>
+<div class="card"><h2>Last 7 days, water</h2>${Object.keys(S.days).sort().slice(-7).map(k=>`<div class="row"><small>${k.slice(5)}</small><div class="bar" style="flex:1"><i style="width:${Math.min(100,S.days[k].water*12.5)}%"></i></div>${S.days[k].water}</div>`).join('')}</div>`,
+food:()=>`<h1>Food diary</h1><div class="card"><input aria-label="Search food" placeholder="Search roti, dal, paneer" value="${esc(q)}" oninput="q=this.value;document.getElementById('res').innerHTML=list()"><div id="res">${list()}</div><small>Values are approximate and vary by recipe.</small></div>
+<div class="card"><h2>Eaten today</h2>${D().food.map((f,i)=>`<div class="row">${f[0]}<button onclick="D().food.splice(${i},1);save()">Remove</button></div>`).join('')||'<small>Nothing yet. Add your first food above.</small>'}</div>`,
+gym:()=>`<h1>Workouts</h1><div class="card dark"><h2>Rest timer</h2><div class="big" id="t">${left}s</div><button onclick="left=30">30 s</button> <button onclick="left=60">60 s</button></div>`+W.map((w,i)=>`<div class="card row"><span><h2>${w[0]}</h2><small>${w[1]}. ${w[2]}.</small></span><button onclick="let d=D().done;d.includes(${i})?d.splice(d.indexOf(${i}),1):d.push(${i});save()">${D().done.includes(i)?'Done ✓':'Mark done'}</button></div>`).join(''),
+track:()=>`<h1>Tracking</h1><div class="card"><h2>Water: ${D().water} glasses</h2><button onclick="D().water++;save()">Add</button> <button onclick="D().water=Math.max(0,D().water-1);save()">Remove</button></div><div class="card"><h2>Sleep last night (hours)</h2><input type="number" min="0" max="24" step="0.5" value="${D().sleep||''}" aria-label="Sleep hours" onchange="D().sleep=Math.min(24,Math.max(0,+this.value));save()"></div>`,
+me:()=>`<h1>Profile</h1><div class="card"><h2>Name</h2><input aria-label="Name" value="${esc(S.name)}" onchange="S.name=this.value;save()"><h2 style="margin-top:14px">Food preference</h2><select aria-label="Food preference" onchange="S.diet=this.value;save()">${['Vegetarian','Non-vegetarian','Vegan','Jain'].map(x=>`<option ${x==S.diet?'selected':''}>${x}</option>`).join('')}</select></div>
+<div class="card dark"><h2>AI coach and food scanner</h2><small>Not connected yet. These arrive in a later phase.</small></div>`};
+F.push(["Khakhra (1)",80,2,11,3],["Uttapam (1)",200,5,32,5],["Chole (1 bowl)",220,11,30,7],["Rajma (1 bowl)",210,12,32,4],["Paratha (1)",210,4,28,9],["Tofu (100 g)",120,13,3,7],["Boiled egg (1)",75,6,1,5],["Chicken, cooked (100 g)",190,29,0,8],["Apple (1)",95,0,25,0],["Sprouts (1 bowl)",100,8,18,1],["Buttermilk (1 glass)",60,3,5,2],["Peanuts (30 g)",170,8,5,14]);
+const T={'Thepla':'g','Roti':'g','Paratha':'gd','Khakhra':'g','Upma':'gr','Poha':'nr','Paneer':'d','Milk':'d','Curd':'d','Buttermilk':'d','Almonds':'n','Peanuts':'n','Boiled':'e','Chicken':'m','Chole':'r','Rajma':'r','Khichdi':'d'};
+const ok=i=>{const t=T[F[i][0].split(/[ ,]/)[0]]||'',p=S.p||{},x={Vegetarian:'em',Vegan:'dem',Jain:'emr'}[S.diet]||'',a={Milk:'d',Nuts:'n',Egg:'e',Gluten:'g'}[p.allergy]||'';return ![...x+a].some(c=>t.includes(c))};
+const P={leaf:'M5 19C4 9 11 4 20 4c0 9-5 16-15 15zM5 19l8-8',meat:'M14 4a6 6 0 010 12c-3 0-4-2-6 0l-2-2c2-2 0-3 0-6a6 6 0 018-4zM7 15l-3 3',sprout:'M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6',lotus:'M12 19c-5-4-4-10 0-14 4 4 5 10 0 14zM12 19c-5 1-9-2-9-7 5 0 8 3 9 7 1-4 4-7 9-7 0 5-4 8-9 7',ok:'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6',drop:'M12 3s7 7 7 12a7 7 0 01-14 0c0-5 7-12 7-12z',nut:'M12 3c5 3 7 7 6 12-2 8-10 8-12 0-1-5 1-9 6-12zM12 8v8',egg:'M12 3c4 0 7 7 7 11a7 7 0 01-14 0c0-4 3-11 7-11z',grain:'M12 21V7M12 8c-3 0-4-2-4-4 3 0 4 2 4 4 0-2 1-4 4-4 0 2-1 4-4 4M12 14c-3 0-5-2-5-4 3 0 5 2 5 4 0-2 2-4 5-4 0 2-2 4-5 4',chair:'M7 3v11h10M7 14v7M17 14v7',walk:'M13 5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM8 22l3-7-1-7 4 1 2 4 3 1M11 15l4 3v4M10 8l-4 3',bolt:'M13 2L4 14h7l-1 8 10-13h-7z',home:'M3 11l9-8 9 8M5 10v10h14V10',gym:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',moon:'M20 14A8 8 0 0110 4a8 8 0 1010 10z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',scale:'M5 4h14l2 16H3zM12 12l3-4',ruler:'M7 3h10v18H7zM7 7h4M7 11h6M7 15h4'};
+const sym=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const Q=[['diet','What do you eat?',['leaf|Vegetarian|Plant and dairy','meat|Non-vegetarian|Includes meat','sprout|Vegan|No animal foods','lotus|Jain|No root veg']],['allergy','Any food allergy?',['ok|None|All clear','drop|Milk|Dairy','nut|Nuts|Tree and ground','egg|Egg|Egg free','grain|Gluten|Wheat free']],['activity','How active are you?',['chair|Mostly sitting|Desk day','walk|Lightly active|Some movement','bolt|Very active|On the go']],['place','Where do you work out?',['home|Home, no equipment|Bodyweight','gym|Home with equipment|Own gear','gym|Gym|Full setup']],['goal','What is your main goal?',['leaf|Eat balanced|Nutrition','gym|Build strength|Fitness','moon|Sleep better|Recovery','bolt|Stay active|Energy']]];
+let ob={i:0};
+const field=(k,l,t,icon)=>`<label class="field"><span class="emo">${sym(icon)}</span><span>${l}<input id="f_${k}" type="${t}" ${t=='number'?'inputmode="decimal"':''} value="${esc(String(ob[k]||''))}"></span></label>`;
+const onboard=()=>{const q=Q[ob.i-1];return `<div class="steps">${[0,...Q].map((x,n)=>`<i class="${n<=ob.i?'on':''}"></i>`).join('')}</div><h1>${q?q[1]:'Tell us about you'}</h1>${q?`<div class="opts">${q[2].map(o=>{const [e,v,t]=o.split('|'),on=ob[q[0]]==v;return `<button class="opt ${on?'sel':''}" aria-pressed="${on}" onclick="ob.${q[0]}='${v}';render()"><span class="emo">${sym(e)}</span>${v}<span class="tag">${t}</span></button>`}).join('')}</div>`:field('name','Name','text','user')+field('age','Age','number','cal')+field('weight','Weight in kg (optional)','number','scale')+field('height','Height in cm (optional)','number','ruler')}<p id="err" role="alert"></p><div class="row">${ob.i?'<button onclick="ob.i--;render()">Back</button>':'<span></span>'}<button onclick="next()">${ob.i==Q.length?'Start my day':'Continue'}</button></div>`};
+function next(){const err=t=>document.getElementById('err').textContent=t;if(!ob.i){for(const k of ['name','age','weight','height'])ob[k]=document.getElementById('f_'+k).value.trim();if(!(ob.age>=5&&ob.age<=110))return err('Enter your age to continue.')}else if(!ob[Q[ob.i-1][0]])return err('Choose one option to continue.');if(ob.i<Q.length){ob.i++;render();scrollTo(0,0);return}const {name,diet,i,...p}=ob;p.age=+p.age;S.name=name;S.diet=diet;S.p=p;ob={i:0};save();scrollTo(0,0)}
+const H=[['leaf','Fruit or veg'],['walk','10 min walk'],['lotus','Calm breathing'],['moon','Screen off early']];
+const act=(k,l,a)=>`<button class="tile" onclick="${a}"><span>${sym(k)}</span>${l}</button>`;
+const habit=i=>{const h=D().h,n=h.indexOf(i);n<0?h.push(i):h.splice(n,1);save()};
+V.home=()=>{const d=D(),kid=S.p.age<18;d.h??=[];
+const m=[['Water',d.water/8],['Sleep',d.sleep/8],['Workouts',d.done.length/3],['Habits',d.h.length/4]].map(([n,v])=>[n,Math.round(Math.min(1,v)*100)]),all=Math.round(m.reduce((a,x)=>a+x[1],0)/4);
+const days=[...Array(7)].map((_,i)=>{const t=new Date();t.setDate(t.getDate()-6+i);return S.days[t.toLocaleDateString('en-CA')]?.water||0});
+const line=days.map((v,i)=>`${i?'L':'M'}${i*50} ${55-Math.min(10,v)*5}`).join('');
+return `<div class="top"><button aria-label="Profile" class="round" onclick="tab='me';render()">${sym('user')}</button><span class="chip">${sym('cal')}${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short'})}</span></div>
+<h1 class="hero">${S.name?esc(S.name)+'\u2019s':'Your'}<br>wellness</h1>
+<div class="tiles">${act('leaf','Food',"tab='food';render()")}${act('drop','+ Water',"D().water++;save()")}${act('moon','Sleep',"tab='track';render()")}${act('gym','Train',"tab='gym';render()")}</div>
+<div class="card"><h2>Daily progress</h2><div class="big">${all}%</div>${m.map(([n,v])=>`<div class="row"><small class="lab">${n}</small><div class="bar" style="flex:1"><i style="width:${v}%"></i></div><small>${v}%</small></div>`).join('')}</div>
+<div class="card"><h2>Today\u2019s plate</h2>${d.food.map(f=>`<div class="tl">${f[0]}</div>`).join('')||'<small>Add a food to start your timeline.</small>'}</div>
+<div class="card dark"><h2>${esc(S.p.goal)}</h2><div class="halo"><div class="orb"></div></div>${kid?d.food.length+' foods logged. Enjoy a variety today.':`<span class="big">${sum(1)}</span> kcal<br><small>Protein ${sum(2)} g, carbs ${sum(3)} g, fat ${sum(4)} g</small>`}</div>
+<div class="card"><h2>Habits</h2><div class="opts">${H.map((h,i)=>`<button class="opt ${d.h.includes(i)?'sel':''}" aria-pressed="${d.h.includes(i)}" onclick="habit(${i})"><span class="emo">${sym(h[0])}</span>${h[1]}</button>`).join('')}</div></div>
+<div class="card"><h2>Water, last 7 days</h2><svg class="chart" viewBox="-5 0 310 60" role="img" aria-label="Glasses per day: ${days.join(', ')}"><path pathLength="1" d="${line}"/></svg></div>`};
+const WI=['gym','walk','bolt','walk','lotus','walk'];
+V.gym=()=>`<h1 class="hero">Train</h1><div class="card dark"><h2>Rest timer</h2><div class="big" id="t">${left}s</div><button onclick="left=30">30 s</button> <button onclick="left=60">60 s</button> <button onclick="left=90">90 s</button></div>`+W.map((w,i)=>{const on=D().done.includes(i);return `<div class="card row"><span class="emo">${sym(WI[i])}</span><span style="flex:1"><h2>${w[0]}</h2><span class="tag">${w[1]}</span><br><small>${w[2]}.</small></span><button aria-label="${on?'Undo':'Mark done'} ${w[0]}" class="round ${on?'':'off'}" onclick="let d=D().done;d.includes(${i})?d.splice(d.indexOf(${i}),1):d.push(${i});save()">${sym('ok')}</button></div>`}).join('');
+const me=V.me;V.me=()=>me()+'<button onclick="S.p=null;save()">Redo setup</button>';
+const food=V.food;V.food=()=>{const h=food();return S.p.age<18?h.replace(/\d+ kcal, \d+ g protein/g,'One serving'):h};
+I.plan=P.cal;
+// name, minutes, tags, ingredients, steps
+const R=[['Moong dal chilla',25,'',['Moong dal','Coriander','Green chilli','Oil'],'Soak dal, grind to a batter, add coriander and chilli, then cook thin on a hot pan.'],['Vegetable poha',20,'n',['Poha','Peas','Peanuts','Lemon','Oil'],'Rinse poha. Temper peanuts, add peas, then poha. Finish with lemon.'],['Sprout salad',10,'',['Sprouts','Cucumber','Tomato','Lemon'],'Steam sprouts, cool, then toss with chopped vegetables and lemon.'],['Dal and jeera rice',35,'',['Toor dal','Rice','Cumin','Tomato','Turmeric'],'Pressure cook dal with turmeric and tomato. Temper cooked rice with cumin.'],['Curd rice',10,'d',['Rice','Curd','Cucumber','Curry leaves'],'Mix soft rice with curd and cucumber. Temper with curry leaves.'],['Paneer roll',20,'dg',['Roti','Paneer','Capsicum','Spices'],'Sauté paneer and capsicum with spices, then roll into a warm roti.'],['Banana peanut smoothie',5,'dn',['Banana','Milk','Peanuts'],'Blend everything until smooth.']];
+const allow=t=>{const x={Vegetarian:'em',Vegan:'dem',Jain:'emr'}[S.diet]||'',a={Milk:'d',Nuts:'n',Egg:'e',Gluten:'g'}[S.p.allergy]||'';return ![...x+a].some(c=>t.includes(c))};
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let wd=WD[(new Date().getDay()+6)%7];
+const setMeal=(slot,v)=>{S.plan??={};(S.plan[wd]??={})[slot]=v;save()};
+const got=x=>{S.got??=[];const n=S.got.indexOf(x);n<0?S.got.push(x):S.got.splice(n,1);save()};
+V.plan=()=>{const ok2=R.filter(r=>allow(r[2])),names=ok2.map(r=>r[0]),need=[...new Set(Object.values(S.plan||{}).flatMap(Object.values).flatMap(n=>ok2.find(r=>r[0]==n)?.[3]||[]))];
+return `<h1 class="hero">Meal<br>planner</h1><div class="row" style="overflow-x:auto">${WD.map(x=>`<button class="round ${x==wd?'':'off'}" onclick="wd='${x}';render()">${x}</button>`).join('')}</div><div class="card">${['Breakfast','Lunch','Snack','Dinner'].map(s=>`<p>${s}<select aria-label="${s}" onchange="setMeal('${s}',this.value)"><option value="">Choose a recipe</option>${names.map(n=>`<option ${S.plan?.[wd]?.[s]==n?'selected':''}>${n}</option>`).join('')}</select></p>`).join('')}</div><div class="card"><h2>Grocery list</h2>${need.map(x=>`<div class="row"><span style="${S.got?.includes(x)?'text-decoration:line-through':''}">${x}</span><button aria-label="Toggle ${x}" class="round ${S.got?.includes(x)?'':'off'}" onclick="got('${x}')">${sym('ok')}</button></div>`).join('')||'<small>Plan a meal and its ingredients appear here.</small>'}</div><h2>Recipes</h2>${ok2.map(r=>`<details class="card"><summary><b>${r[0]}</b> <span class="tag">${r[1]} min</span></summary><p>${r[3].join(', ')}</p><small>${r[4]}</small></details>`).join('')}`};
+// approximate per serving, same order as F: fiber g, potassium mg, calcium mg, iron mg, vitamin C mg
+const M=[[2.5,80,10,1,0],[2.5,110,40,1.2,2],[4,350,30,2.5,1],[0.6,55,15,0.3,0],[4,250,35,1.8,1],[0,100,480,0.5,0],[4,700,105,6,0],[1.5,100,20,0.8,0],[1.5,110,15,1,0],[2,150,25,3,4],[3,150,30,1.5,3],[3,230,40,1.5,2],[0,370,300,0.1,0],[0,200,150,0.1,1],[3,420,6,0.3,10],[1.5,90,32,0.5,0],[2,60,10,0.8,0],[2.5,180,30,1.2,5],[8,350,60,3,3],[8,450,50,3,2],[3,100,15,1.3,0],[1.5,150,250,2,0],[0,65,25,0.9,0],[0,250,15,1,0],[4,195,11,0.2,8],[3,300,30,1.5,10],[0,150,115,0.1,1],[2.5,200,27,1.3,0]];
+const mt=j=>Math.round(D().food.reduce((a,f)=>a+(M[F.findIndex(x=>x[0]==f[0])]?.[j]||0),0)*10)/10;
+const oldFood=V.food;V.food=()=>(S.p.age<18?'':`<div class="card dark"><h2>Today’s intake</h2><span class="big">${sum(1)}</span> kcal${[['Protein',sum(2),'g'],['Carbs',sum(3),'g'],['Fat',sum(4),'g'],['Fiber',mt(0),'g'],['Potassium',mt(1),'mg'],['Calcium',mt(2),'mg'],['Iron',mt(3),'mg'],['Vitamin C',mt(4),'mg']].map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]} ${x[2]}</b></div>`).join('')}<small>Estimates for the servings you added.</small></div>`)+oldFood();
+const SL=['Breakfast','Lunch','Snacks','Dinner'];const hr=new Date().getHours();let meal=SL[hr<11?0:hr<16?1:hr<19?2:3],cat='All',picked='';
+const add=i=>{D().food.push([...F[i].slice(0,5),meal]);save()};
+const step=(n,s,k)=>{const a=D().food,i=a.findIndex(f=>f[0]==n&&(f[5]||'Snacks')==s);if(k>0)a.push([...a[i]]);else a.splice(i,1);save()};
+V.home=()=>{const d=D(),kid=S.p.age<18,g=[sum(2)*4,sum(3)*4,sum(4)*9],t=g[0]+g[1]+g[2]||1,a=g[0]/t*100,b=a+g[1]/t*100;
+return `<div class="top"><span><small>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><h2 style="font-size:26px;margin:2px 0">Hello${S.name?', '+esc(S.name):''}</h2></span><button aria-label="Profile" class="round" onclick="tab='me';render()">${sym('user')}</button></div>
+<div class="card dark"><div class="ring" style="background:${sum(1)&&!kid?`conic-gradient(#ff6b6b 0 ${a}%,#ffb020 0 ${b}%,#4d9fff 0)`:'conic-gradient(var(--acc,#b6f23a),#333,var(--acc,#b6f23a))'}"><div><span class="big">${kid?d.food.length:sum(1)}</span><small>${kid?'foods logged':'kcal eaten'}</small></div></div>${kid?'':`<div class="tri">${[['Protein',2,'#ff6b6b'],['Carbs',3,'#ffb020'],['Fat',4,'#4d9fff']].map(x=>`<div><small style="color:${x[2]}">${x[0]}</small><b>${sum(x[1])} g</b></div>`).join('')}</div>`}</div>
+<div class="tiles">${act('leaf','Add food',"tab='food';render()")}${act('cal','Recipes',"tab='plan';render()")}${act('gym','Train',"tab='gym';render()")}${act('moon','Sleep',"tab='track';render()")}</div>
+<div class="card"><h2>Water: ${d.water} of 8 glasses</h2><div class="seg">${[...Array(8)].map((_,i)=>`<i class="${i<d.water?'on':''}"></i>`).join('')}</div><button onclick="D().water++;save()">+ 1 glass</button></div>
+<div class="card"><h2>Habits</h2><div class="opts">${H.map((h,i)=>`<button class="opt ${(d.h||[]).includes(i)?'sel':''}" onclick="D().h??=[];habit(${i})"><span class="emo">${sym(h[0])}</span>${h[1]}</button>`).join('')}</div></div>`};
+V.food=()=>{const a=D().food,kid=S.p.age<18;return `<h1>Today’s meals</h1><div class="rail">${SL.map(s=>`<button class="round ${s==meal?'':'off'}" style="width:auto;padding:0 16px;border-radius:99px" onclick="meal='${s}';render()">${s}</button>`).join('')}</div>
+<div class="card"><input aria-label="Search food" placeholder="Search food to add to ${meal}" value="${esc(q)}" oninput="q=this.value;document.getElementById('res').innerHTML=list()"><div id="res" style="max-height:250px;overflow:auto">${list()}</div></div>
+${SL.map(s=>{const m=a.filter(f=>(f[5]||'Snacks')==s);return `<div class="card"><div class="row"><h2>${s}</h2><small>${kid?'':m.reduce((x,f)=>x+f[1],0)+' kcal'}</small></div>${[...new Set(m.map(f=>f[0]))].map(n=>`<div class="row"><span style="flex:1">${n}</span><button aria-label="Remove one" class="round off" onclick="step('${n}','${s}',-1)">−</button><b>${m.filter(f=>f[0]==n).length}</b><button aria-label="Add one" class="round" onclick="step('${n}','${s}',1)">+</button></div>`).join('')||'<small>Nothing logged yet.</small>'}</div>`}).join('')}
+${kid?'':`<div class="card"><h2>Vitamins and minerals today</h2>${[['Fiber',0,'g'],['Potassium',1,'mg'],['Calcium',2,'mg'],['Iron',3,'mg'],['Vitamin C',4,'mg']].map(x=>`<div class="row"><span>${x[0]}</span><b>${mt(x[1])} ${x[2]}</b></div>`).join('')}<small>Estimates.</small></div>`}`};
+const CAT={Breakfast:['Moong dal chilla','Vegetable poha','Banana peanut smoothie'],'High protein':['Moong dal chilla','Sprout salad','Paneer roll','Dal and jeera rice']};
+const planner=V.plan;V.plan=()=>{const r=R.filter(x=>allow(x[2])&&(cat=='All'||CAT[cat].includes(x[0]))),o=r.find(x=>x[0]==picked);return `<h1>Recipes</h1><div class="rail">${['All','Breakfast','High protein'].map(c=>`<button class="round ${c==cat?'':'off'}" style="width:auto;padding:0 16px;border-radius:99px" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div class="rail">${r.map((x,i)=>`<button class="rc" style="background:linear-gradient(160deg,hsl(${30+i*47} 55% 24%),#0b0d0a)" onclick="picked='${x[0]}';render()"><span class="tag">${x[1]} min</span>${sym(['leaf','grain','sprout','drop'][i%4])}<b>${x[0]}</b></button>`).join('')}</div>${o?`<div class="card dark"><h2>${o[0]}</h2><p>${o[3].join(', ')}</p><small>${o[4]}</small></div>`:''}`+planner().split('<h2>Recipes</h2>')[0].replace(/<h1[^]*?<\/h1>/,'<h2>Weekly planner</h2>')};
+const prof=V.me;V.me=()=>prof()+`<div class="card"><h2>Glow colour</h2><button onclick="S.acc='lime';save()">Lime</button> <button onclick="S.acc='orange';save()">Orange</button></div>`;
+function render(){document.documentElement.style.setProperty('--acc',S.acc=='orange'?'#ff7a1a':'#b6f23a');D();if(!S.p){app.innerHTML=onboard();nav.parentNode.hidden=true;return}nav.parentNode.hidden=false;app.innerHTML=V[tab]();nav.innerHTML=Object.keys(I).map(k=>`<button aria-label="${k}" ${k==tab?'aria-current="page"':''} onclick="tab='${k}';render();scrollTo(0,0)">${icon(k)}<span>${{home:'Home',food:'Food',gym:'Train',track:'Track',me:'Me',plan:'Plan'}[k]}</span></button>`).join('')}
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+setInterval(()=>{if(left>0){left--;const t=document.getElementById('t');if(t)t.textContent=left+'s'}},1000);
+// ---- login and cloud sync ----
+const sb=window.supabase?.createClient('https://nxuuezwgnrrxxwkbcoft.supabase.co','sb_publishable_SbHzcuLG6PaGYoxoQrDmNA_h6g5Zf89');
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const fresh=()=>({name:'',diet:'Vegetarian',days:{}});
+let user=null,msg='',timer=0;
+async function push(){clearTimeout(timer);if(!user)return true;const sent=JSON.stringify(S);
+  const {error}=await sb.from('user_data').upsert({user_id:user.id,data:JSON.parse(sent),updated_at:new Date().toISOString()});
+  if(!error&&sent==JSON.stringify(S))ls.del('nutrivo_dirty');return !error}
+const localSave=save;
+save=()=>{ls.set('nutrivo_dirty','1');localSave();clearTimeout(timer);timer=setTimeout(push,800)};
+async function pull(u){
+  if(ls.get('nutrivo_uid')&&ls.get('nutrivo_uid')!=u.id){S=fresh();ls.del('aurafit');ls.del('nutrivo_dirty')}
+  const {data,error}=await sb.from('user_data').select('data').eq('user_id',u.id).maybeSingle();
+  if(error){msg='Could not load your data: '+error.message;return render()}
+  user=u;ls.set('nutrivo_uid',u.id);
+  if(data&&!ls.get('nutrivo_dirty')){S=Object.assign(fresh(),data.data);ls.set('aurafit',JSON.stringify(S))}else await push();
+  msg='';render()}
+async function auth(mode){
+  const email=document.getElementById('em').value.trim(),password=document.getElementById('pw').value,out=t=>{document.getElementById('amsg').textContent=t};
+  if(!sb)return out('No connection. Check your internet and reload.');
+  if(!email||password.length<6)return out('Enter your email and a password of 6 or more characters.');
+  out('Please wait\u2026');
+  const {data,error}=mode=='up'?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});
+  if(error)return out(error.message);
+  if(!data.session)return out('Check your email, tap the confirmation link, then log in here.');
+  pull(data.session.user)}
+async function logout(){
+  if(!await push()){alert('Your latest changes are not saved online yet. Check your internet and try again.');return}
+  await sb.auth.signOut();user=null;S=fresh();ob={i:0};tab='home';['aurafit','nutrivo_uid','nutrivo_dirty'].forEach(ls.del);render()}
+const appRender=render;
+render=()=>{if(user)return appRender();nav.parentNode.hidden=true;
+  app.innerHTML=`<h1 class="hero">Nutrivo</h1><div class="card dark"><h2>Log in to continue</h2><p><input id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email"></p><p><input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></p><button onclick="auth('in')">Log in</button> <button onclick="auth('up')">Create account</button><p id="amsg" role="alert">${esc(msg)}</p></div>`};
+const me2=V.me;V.me=()=>me2()+`<div class="card"><h2>Account</h2><p><small>${esc(user.email)}</small></p><button onclick="logout()">Log out</button></div>`;
+addEventListener('online',()=>{if(ls.get('nutrivo_dirty'))push()});
+render();
+sb?.auth.getSession().then(({data})=>{if(data.session)pull(data.session.user)});
+</script></body></html>
